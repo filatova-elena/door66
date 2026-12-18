@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0a0605">
+    <meta name="color-scheme" content="dark">
+    <title>Door 66</title>
+    <style>
+        :root {
+            --bg: #0a0605;
+            --red: #a3121c;
+            --red-glow: #e23a3a;
+            --text: #f2e8d5;
+            --muted: #bfb29c;
+            --eye: clamp(48px, min(15vw, 9.5svh), 88px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background: var(--bg);
+        }
+
+        body {
+            font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding:
+                max(1.25rem, env(safe-area-inset-top))
+                max(1.4rem, env(safe-area-inset-right))
+                max(1.25rem, env(safe-area-inset-bottom))
+                max(1.4rem, env(safe-area-inset-left));
+            background:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(163, 18, 28, 0.28) 0%, transparent 70%),
+                radial-gradient(ellipse 120% 60% at 50% 110%, rgba(90, 8, 14, 0.35) 0%, transparent 70%),
+                var(--bg);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        main {
+            width: 100%;
+            max-width: 26rem;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.9rem, 2.6svh, 1.6rem);
+        }
+
+        /* ---------- Eyes ---------- */
+
+        .eyes {
+            display: flex;
+            justify-content: center;
+            gap: calc(var(--eye) * 0.55);
+            padding-top: calc(var(--eye) * 0.2);
+        }
+
+        /* Square rotated 45deg with two rounded corners = almond */
+        .eye {
+            width: var(--eye);
+            height: var(--eye);
+            border-radius: 100% 0;
+            transform: rotate(45deg);
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, #d8c8a6 0%, #a38d68 68%, #5a4630 100%);
+            box-shadow:
+                0 0 calc(var(--eye) * 0.35) rgba(226, 58, 58, 0.35),
+                inset 0 0 calc(var(--eye) * 0.15) rgba(60, 10, 10, 0.8);
+        }
+
+        /* Undo the rotation so motion inside the eye is upright */
+        .look {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-45deg);
+        }
+
+        .iris {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 62%;
+            height: 62%;
+            margin: -31% 0 0 -31%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, #ff6a4a 0%, var(--red-glow) 30%, var(--red) 62%, #3a0408 100%);
+            box-shadow: 0 0 calc(var(--eye) * 0.18) rgba(255, 70, 50, 0.7);
+            animation: glance 7s infinite;
+        }
+
+        /* Slit pupil */
+        .iris::before {
+            content: '';
+            position: absolute;
+            top: 14%;
+            bottom: 14%;
+            left: 50%;
+            width: 18%;
+            margin-left: -9%;
+            border-radius: 50%;
+            background: #050202;
+        }
+
+        /* Catchlight */
+        .iris::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 60%;
+            width: 14%;
+            height: 14%;
+            border-radius: 50%;
+            background: rgba(255, 240, 220, 0.75);
+        }
+
+        /* Upper lid: angled for the scowl, drops down to blink */
+        .lid {
+            position: absolute;
+            left: -40%;
+            right: -40%;
+            top: -10%;
+            height: 120%;
+            background: var(--bg);
+            border-bottom: calc(var(--eye) * 0.04) solid #2a0a0a;
+            transform-origin: 50% 0;
+            transform: rotate(var(--tilt)) translateY(-62%);
+            animation: blink 5.2s infinite;
+        }
+
+        .eye-left  { --tilt: 14deg; }
+        .eye-right { --tilt: -14deg; }
+
+        @keyframes blink {
+            0%, 88%, 100% { transform: rotate(var(--tilt)) translateY(-62%); }
+            91%           { transform: rotate(var(--tilt)) translateY(0); }
+            94%           { transform: rotate(var(--tilt)) translateY(-62%); }
+            96%           { transform: rotate(var(--tilt)) translateY(-10%); }
+            98%           { transform: rotate(var(--tilt)) translateY(-62%); }
+        }
+
+        @keyframes glance {
+            0%, 12%   { transform: translate(0, 0); }
+            16%, 32%  { transform: translate(-26%, 4%); }
+            36%, 44%  { transform: translate(0, 0); }
+            48%, 64%  { transform: translate(26%, 4%); }
+            68%, 76%  { transform: translate(-8%, 8%); }
+            80%, 100% { transform: translate(0, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .iris, .lid { animation: none; }
+        }
+
+        /* ---------- Copy ---------- */
+
+        h1 {
+            font-size: clamp(2rem, min(10vw, 6.2svh), 2.9rem);
+            line-height: 1.02;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-align: center;
+        }
+
+        .sub {
+            font-size: clamp(1.15rem, min(5.4vw, 3.3svh), 1.45rem);
+            line-height: 1.25;
+            color: var(--muted);
+            font-style: italic;
+            text-align: center;
+        }
+
+        ol {
+            list-style: none;
+            counter-reset: step;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.65rem, 1.9svh, 1.1rem);
+            font-size: clamp(1.1rem, min(5.1vw, 3.1svh), 1.35rem);
+            line-height: 1.28;
+        }
+
+        li {
+            counter-increment: step;
+            position: relative;
+            padding-left: 1.6em;
+        }
+
+        li::before {
+            content: counter(step) '.';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--red-glow);
+            font-weight: 700;
+        }
+
+        li:first-child::before {
+            top: 0.55em;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.55em 1.2em;
+            border-radius: 999px;
+            background: var(--red);
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 1.2em rgba(226, 58, 58, 0.35);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .button:active {
+            background: #7d0c14;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--text);
+            outline-offset: 3px;
+        }
+
+        .whisper {
+            display: block;
+            margin-top: 0.3em;
+            font-style: italic;
+            color: var(--red-glow);
+            font-size: 1.08em;
+        }
+
+        .verdict {
+            text-align: center;
+            font-size: clamp(1.15rem, min(5.4vw, 3.3svh), 1.45rem);
+            line-height: 1.3;
+            padding-top: clamp(0.6rem, 1.8svh, 1rem);
+            border-top: 1px solid rgba(163, 18, 28, 0.55);
+        }
+
+        .verdict strong {
+            color: var(--red-glow);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="eyes" aria-hidden="true">
+            <div class="eye eye-left"><div class="look"><div class="iris"></div><div class="lid"></div></div></div>
+            <div class="eye eye-right"><div class="look"><div class="iris"></div><div class="lid"></div></div></div>
+        </div>
+
+        <header>
+            <h1>Santa saw you scan that.</h1>
+        </header>
+
+        <p class="sub">Too late to be good. Might as well win something.</p>
+
+        <ol>
+            <li><a class="button" href="https://www.instagram.com/door66.events/">Follow Door 66.</a></li>
+            <li>Take a photo with your drink, any drink, looking as innocent as possible.</li>
+            <li>Post it, tag us, and whisper to the bartender:
+                <span class="whisper">“I’ve been good all year.”</span></li>
+        </ol>
+
+        <p class="verdict">Only <strong>two</strong> liars will be rewarded.<br>Everyone else gets coal.</p>
+    </main>
+</body>
+</html>
